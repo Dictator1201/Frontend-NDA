@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Esign — HALO · Stride Ventures</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f172a;--navy2:#1e293b;--navy3:#334155;
+  --accent:#4f6ef7;--accent-h:#3a58e8;--accent-l:#eef1fe;
+  --green:#15803d;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --amber:#b45309;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --red:#b91c1c;--red-bg:#fef2f2;--red-border:#fecaca;
+  --blue:#1d4ed8;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+  --g0:#f8fafc;--g1:#f1f5f9;--g2:#e2e8f0;--g3:#cbd5e1;
+  --g4:#94a3b8;--g5:#64748b;--g6:#475569;--g7:#334155;--g8:#1e293b;--g9:#0f172a;
+  --sw:244px;
+  --r:6px;--r2:10px;
+  --sh:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.08);
+  --sh-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -1px rgba(0,0,0,.05);
+  --sh-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -2px rgba(0,0,0,.05);
+  --font:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
+}
+body{font-family:var(--font);background:var(--g0);color:var(--g8);display:flex;min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* ─── SVG icon helper ─── */
+svg{display:block;flex-shrink:0}
+
+/* ─────────── SIDEBAR ─────────── */
+.sb{width:var(--sw);background:var(--navy);display:flex;flex-direction:column;position:fixed;height:100vh;z-index:100;border-right:1px solid rgba(255,255,255,.04)}
+.sb-brand{padding:16px 18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-logo{width:32px;height:32px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-name{color:#f1f5f9;font-weight:700;font-size:14.5px;letter-spacing:-.2px;line-height:1.1}
+.sb-sub{color:rgba(255,255,255,.32);font-size:11px;margin-top:1px}
+.sb-hbtn{margin-left:auto;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);padding:4px;border-radius:5px;display:flex;align-items:center;justify-content:center;transition:color .15s}
+.sb-hbtn:hover{color:rgba(255,255,255,.6)}
+.sb-user{padding:12px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-av{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;letter-spacing:.5px}
+.sb-av::after{content:'';position:absolute;bottom:1px;right:0;width:8px;height:8px;border-radius:50%;background:#22c55e;border:2px solid var(--navy)}
+.sb-uname{color:#e2e8f0;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.sb-urole{color:rgba(255,255,255,.32);font-size:11px;margin-top:1px}
+.sb-sec{padding:16px 12px 4px}
+.sb-lbl{color:rgba(255,255,255,.22);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:0 6px;margin-bottom:5px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;color:rgba(255,255,255,.42);cursor:pointer;font-size:13px;font-weight:500;transition:all .14s;margin-bottom:1px;letter-spacing:-.1px}
+.nav-item:hover{background:rgba(255,255,255,.055);color:rgba(255,255,255,.8)}
+.nav-item.active{background:rgba(79,110,247,.22);color:#93b4ff}
+.ni{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.nav-item.active .ni{opacity:1}
+.nav-item:hover .ni{opacity:.85}
+.sb-foot{margin-top:auto;padding:10px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-fi{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:6px;color:rgba(255,255,255,.3);cursor:pointer;font-size:12.5px;transition:all .14s}
+.sb-fi:hover{color:rgba(255,255,255,.6);background:rgba(255,255,255,.04)}
+
+/* ─────────── MAIN ─────────── */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.ph{background:#fff;border-bottom:1px solid var(--g2);padding:0 24px;height:56px;display:flex;align-items:center;gap:12px}
+.ph-title{font-size:20px;font-weight:800;color:var(--g9);letter-spacing:-.4px}
+.ph-sub{font-size:11.5px;color:var(--g4);margin-top:1px;font-weight:400}
+.ph-left{flex:1}
+.srch{display:flex;align-items:center;gap:7px;background:var(--g0);border:1px solid var(--g2);border-radius:var(--r);padding:6px 11px;width:224px;transition:border .15s}
+.srch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,.08)}
+.srch input{border:none;background:transparent;font-size:13px;color:var(--g7);outline:none;flex:1;font-family:var(--font)}
+.srch input::placeholder{color:var(--g4)}
+
+/* ─────────── BUTTONS ─────────── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .14s;font-family:var(--font);letter-spacing:-.1px;white-space:nowrap}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent-h)}
+.btn-n{background:var(--g8);color:#fff}.btn-n:hover{background:var(--g9)}
+.btn-g{background:#fff;color:var(--g6);border:1px solid var(--g2)}.btn-g:hover{background:var(--g0);border-color:var(--g3)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}.btn-red:hover{background:#fee2e2}
+.btn-icon{padding:6px;border-radius:var(--r);background:#fff;border:1px solid var(--g2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g5);transition:all .14s}.btn-icon:hover{background:var(--g0);color:var(--g7)}
+
+/* ─────────── CONTENT ─────────── */
+.content{padding:20px 24px;flex:1}
+
+/* ─────────── METRICS ─────────── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.mc{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--sh);cursor:pointer;transition:border-color .14s,box-shadow .14s}
+.mc:hover{border-color:var(--g3);box-shadow:var(--sh-md)}
+.mc-lbl{font-size:11px;color:var(--g4);font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.mc-val{font-size:28px;font-weight:800;line-height:1;color:var(--g9);letter-spacing:-.5px}
+.mc-sub{font-size:11.5px;color:var(--g4);margin-top:5px;font-weight:400}
+.mc.comp .mc-val{color:var(--green)}
+.mc.wait .mc-val{color:var(--amber)}
+.mc.exp  .mc-val{color:var(--red)}
+
+/* ─────────── PANEL ─────────── */
+.panel{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+
+/* ─────────── DOC TABS ─────────── */
+.doc-tabs{display:flex;background:var(--g0);border-bottom:1px solid var(--g2)}
+.doc-tab{padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;color:var(--g4);transition:all .14s;letter-spacing:-.1px;margin-bottom:-1px}
+.doc-tab:hover{color:var(--g6)}
+.doc-tab.active{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+
+/* ─────────── FILTER ROW ─────────── */
+.filter-row{display:flex;gap:6px;padding:11px 18px;border-bottom:1px solid var(--g1);align-items:center}
+.ft{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--g2);background:#fff;color:var(--g5);transition:all .14s}
+.ft:hover{background:var(--g1);color:var(--g7)}
+.ft.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fr-sp{flex:1}
+
+/* ─────────── TABLE ─────────── */
+table{width:100%;border-collapse:collapse}
+th{padding:9px 16px;font-size:11px;font-weight:700;color:var(--g4);text-align:left;border-bottom:1px solid var(--g2);white-space:nowrap;user-select:none;letter-spacing:.05em;text-transform:uppercase;background:var(--g0)}
+th .si{opacity:.4;margin-left:3px;font-size:9px}
+td{padding:12px 16px;border-bottom:1px solid var(--g1);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{cursor:pointer;transition:background .1s}
+tbody tr:hover{background:#fafbff}
+.brand-name{font-weight:600;color:var(--g9);font-size:13.5px;letter-spacing:-.1px}
+.brand-sec{font-size:11.5px;color:var(--g4);margin-top:2px;font-weight:400}
+
+/* ─────────── BADGES ─────────── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.bc{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}.bc::before{background:var(--green)}
+.ba{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}.ba::before{background:var(--amber)}
+.be{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}.be::before{background:var(--red)}
+.bi{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}.bi::before{background:var(--blue)}
+
+/* ─────────── SIGNATORIES ─────────── */
+.sig-list{display:flex;flex-direction:column;gap:3px}
+.sig-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--g5)}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sdot.s{background:var(--green)}.sdot.u{background:var(--g3)}
+
+/* ─────────── AVATAR SM ─────────── */
+.av-sm{width:26px;height:26px;border-radius:50%;background:var(--accent-l);color:var(--accent);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.3px}
+
+/* ─────────── MENU BTN ─────────── */
+.mbtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);background:none;border:1px solid transparent;cursor:pointer;color:var(--g4);transition:all .12s}
+.mbtn:hover{background:var(--g1);border-color:var(--g2);color:var(--g6)}
+
+/* ─────────── PAGINATION ─────────── */
+.pag{display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid var(--g2);font-size:12.5px;color:var(--g5);background:var(--g0)}
+.pag .sp{flex:1}
+.pag select{padding:3px 8px;border:1px solid var(--g2);border-radius:5px;font-size:12px;background:#fff;color:var(--g6);outline:none;font-family:var(--font);cursor:pointer}
+.pag-btns{display:flex;gap:2px}
+.pb{min-width:28px;height:28px;border:1px solid var(--g2);border-radius:5px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--g5);display:flex;align-items:center;justify-content:center;transition:all .12s;font-family:var(--font);padding:0 6px}
+.pb:hover:not([disabled]){background:var(--accent-l);color:var(--accent);border-color:var(--accent)}
+.pb[disabled]{opacity:.35;cursor:not-allowed}
+.pag-label{font-size:12px;color:var(--g5);padding:0 6px;white-space:nowrap}
+
+/* ─────────── DROPDOWN ─────────── */
+.dd{position:fixed;background:#fff;border:1px solid var(--g2);border-radius:var(--r2);box-shadow:var(--sh-lg);z-index:600;min-width:210px;padding:5px;display:none}
+.dd.open{display:block}
+.dd-lbl{font-size:10px;color:var(--g4);padding:6px 10px 3px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.dd-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--g6);transition:background .1s}
+.dd-item:hover{background:var(--g0);color:var(--g8)}
+.dd-item.danger{color:var(--red)}.dd-item.danger:hover{background:var(--red-bg)}
+.dd-sep{height:1px;background:var(--g1);margin:4px 0}
+.dd-icon{width:18px;flex-shrink:0;color:var(--g4)}
+.dd-item.danger .dd-icon{color:var(--red)}
+.dd-item:hover .dd-icon{color:var(--g6)}
+.cond{margin-left:auto;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:600}
+.cond-e{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.cond-a{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+
+/* ─────────── OVERLAY ─────────── */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:400;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.ov.open{display:flex}
+.ov-r{align-items:flex-start;justify-content:flex-end}
+
+/* ─────────── MODAL ─────────── */
+.modal{background:#fff;border-radius:var(--r2);box-shadow:var(--sh-lg);width:820px;max-width:96vw;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column}
+.mhdr{padding:18px 22px 14px;border-bottom:1px solid var(--g2);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:10;border-radius:var(--r2) var(--r2) 0 0}
+.mtitle{font-size:16px;font-weight:700;color:var(--g9);letter-spacing:-.2px}
+.msub{font-size:12px;color:var(--g4);margin-top:3px}
+.mclose{width:30px;height:30px;border-radius:5px;border:1px solid var(--g2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g5);flex-shrink:0;transition:all .12s}
+.mclose:hover{background:var(--g1);color:var(--g7)}
+.mbody{padding:22px;flex:1}
+.mfooter{padding:13px 22px;border-top:1px solid var(--g2);display:flex;justify-content:space-between;align-items:center;background:var(--g0);border-radius:0 0 var(--r2) var(--r2);position:sticky;bottom:0}
+
+/* ─────────── DRAWER ─────────── */
+.drawer{width:460px;max-width:96vw;height:100vh;background:#fff;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.dhdr{padding:16px 20px 13px;border-bottom:1px solid var(--g2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dtitle{font-size:15px;font-weight:700;color:var(--g9);letter-spacing:-.2px}
+.dbody{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:15px}
+.dfooter{padding:13px 20px;border-top:1px solid var(--g2);display:flex;justify-content:flex-end;gap:8px;background:var(--g0);flex-shrink:0}
+
+/* ─────────── WIZARD STEPS ─────────── */
+.wiz{display:flex;position:relative;margin-bottom:24px}
+.wiz::before{content:'';position:absolute;top:12px;left:14px;right:14px;height:1px;background:var(--g2);z-index:0}
+.ws{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1}
+.wdot{width:25px;height:25px;border-radius:50%;border:1.5px solid var(--g3);background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g4);transition:all .2s}
+.ws.done .wdot{background:var(--green);border-color:var(--green);color:#fff}
+.ws.act  .wdot{background:var(--accent);border-color:var(--accent);color:#fff}
+.wlbl{font-size:11px;font-weight:500;color:var(--g4);text-align:center;letter-spacing:-.1px}
+.ws.act  .wlbl{color:var(--accent)}
+.ws.done .wlbl{color:var(--green)}
+
+/* ─────────── TEMPLATE CARDS ─────────── */
+.tmpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tmpl{border:1.5px solid var(--g2);border-radius:var(--r2);padding:14px 15px;cursor:pointer;transition:all .14s;position:relative}
+.tmpl:hover{border-color:var(--accent);background:var(--accent-l)}
+.tmpl.sel{border-color:var(--accent);background:var(--accent-l)}
+.tmpl-name{font-weight:600;font-size:13px;color:var(--g8);margin-bottom:3px;letter-spacing:-.1px}
+.tmpl-desc{font-size:12px;color:var(--g5)}
+.tmpl-badge{position:absolute;top:10px;right:10px;font-size:10px;padding:2px 7px;border-radius:20px;background:var(--accent);color:#fff;font-weight:600;letter-spacing:.02em}
+.upload-zone{border:1.5px dashed var(--g3);border-radius:var(--r2);padding:18px 20px;text-align:center;cursor:pointer;transition:all .14s;margin-bottom:12px}
+.upload-zone:hover{border-color:var(--accent);background:var(--accent-l)}
+.upload-zone-txt{font-size:13px;color:var(--g5);font-weight:500}
+.upload-zone-sub{font-size:11.5px;color:var(--g4);margin-top:3px}
+
+/* ─────────── SPLIT (step 2) ─────────── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prev-pane{border:1px solid var(--g2);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column}
+.prev-hdr{background:var(--g0);padding:8px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--g2);font-size:11.5px;font-weight:600;color:var(--g5)}
+.prev-body{padding:16px;font-size:12px;color:var(--g6);line-height:1.8;flex:1}
+.prev-hl{font-weight:700;color:var(--g9);text-transform:uppercase}
+.auto-tag{font-size:10px;background:var(--green-bg);color:var(--green);padding:1px 7px;border-radius:10px;font-weight:600;border:1px solid var(--green-border)}
+
+/* ─────────── FORM ─────────── */
+.fg{display:flex;flex-direction:column;gap:4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flbl{font-size:11.5px;font-weight:600;color:var(--g6);letter-spacing:-.1px}
+.flbl .req{color:var(--red);font-weight:700}
+.fi{width:100%;padding:7px 11px;border:1px solid var(--g3);border-radius:var(--r);font-size:13px;color:var(--g8);outline:none;font-family:var(--font);transition:border .14s,box-shadow .14s;background:#fff}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,.1)}
+.fi::placeholder{color:var(--g4)}
+.fi[readonly]{background:var(--g0);color:var(--g5);cursor:default}
+.fsel-w{position:relative}
+.fsel-w::after{content:'';position:absolute;right:11px;top:50%;transform:translateY(-50%) rotate(45deg);width:6px;height:6px;border-right:1.5px solid var(--g4);border-bottom:1.5px solid var(--g4);pointer-events:none}
+.fsel{width:100%;padding:7px 28px 7px 11px;border:1px solid var(--g3);border-radius:var(--r);font-size:13px;color:var(--g8);outline:none;appearance:none;background:#fff;font-family:var(--font);cursor:pointer;transition:border .14s,box-shadow .14s}
+.fsel:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,.1)}
+.fsel.ph{color:var(--g4)}
+.ftxt{width:100%;padding:7px 11px;border:1px solid var(--g3);border-radius:var(--r);font-size:13px;color:var(--g8);outline:none;font-family:var(--font);resize:vertical;min-height:68px;transition:border .14s,box-shadow .14s}
+.ftxt:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,.1)}
+.ftxt::placeholder{color:var(--g4)}
+.info-box{background:var(--accent-l);border:1px solid #c7d2fe;border-radius:var(--r);padding:9px 13px;font-size:12.5px;color:#3730a3;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px}
+
+/* ─────────── SIG CARDS (wizard) ─────────── */
+.sig-card{border:1px solid var(--g2);border-radius:var(--r2);overflow:hidden;margin-bottom:10px}
+.sig-card-hdr{background:var(--g0);padding:9px 13px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--g2)}
+.sig-badge{width:26px;height:26px;border-radius:50%;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:.3px}
+.sig-badge.int{background:var(--accent);color:#fff}
+.sig-badge.c1{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.sig-badge.cn{background:var(--g1);color:var(--g5);border:1px solid var(--g2)}
+.sig-badge-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g5)}
+.sig-badge-sub{font-size:11px;color:var(--g4);margin-top:1px}
+.sig-card-body{padding:13px}
+.sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g4);margin:14px 0 8px}
+
+/* ─────────── REVIEW SUMMARY ─────────── */
+.rev-grid{border:1px solid var(--g2);border-radius:var(--r2);overflow:hidden;margin-bottom:16px}
+.rev-row{display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid var(--g1)}
+.rev-row:last-child{border-bottom:none}
+.rk{padding:10px 14px;font-size:12px;font-weight:500;color:var(--g5);background:var(--g0)}
+.rv{padding:10px 14px;font-size:13px;font-weight:500;color:var(--g8);background:#fff;border-left:1px solid var(--g1)}
+.wn-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g4);margin-bottom:10px}
+.wn-row{display:flex;gap:11px;margin-bottom:9px;align-items:flex-start}
+.wn-num{width:22px;height:22px;border-radius:50%;background:var(--accent-l);color:var(--accent);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #c7d2fe}
+.wn-txt{font-size:13px;color:var(--g6);line-height:1.55}
+
+/* ─────────── DETAIL PAGE ─────────── */
+.det-ov{position:fixed;inset:0;background:var(--g0);z-index:300;display:none;flex-direction:column;overflow-y:auto}
+.det-ov.open{display:flex}
+.det-bar{background:#fff;border-bottom:1px solid var(--g2);padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.back-btn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--g5);cursor:pointer;background:none;border:none;font-family:var(--font);padding:5px 0;transition:color .14s}
+.back-btn:hover{color:var(--accent)}
+.det-body{padding:24px;max-width:920px;margin:0 auto;width:100%}
+.det-hero{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);padding:18px 20px;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;box-shadow:var(--sh)}
+.dh-l{display:flex;align-items:center;gap:13px}
+.dh-av{width:46px;height:46px;border-radius:10px;background:var(--accent-l);color:var(--accent);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.5px;border:1px solid #c7d2fe}
+.dh-co{font-size:18px;font-weight:700;color:var(--g9);letter-spacing:-.3px}
+.dh-sub{font-size:12px;color:var(--g4);margin-top:2px}
+.dh-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dh-tag{padding:2px 9px;border-radius:20px;font-size:11px;background:var(--g1);color:var(--g6);font-weight:500;border:1px solid var(--g2)}
+.dh-acts{display:flex;gap:7px;flex-shrink:0}
+.det-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+.dm{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);padding:12px 14px;box-shadow:var(--sh)}
+.dm-lbl{font-size:10px;color:var(--g4);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.dm-val{font-size:13.5px;font-weight:700;color:var(--g8)}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dc{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);padding:15px 17px;box-shadow:var(--sh)}
+.dc-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g4);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g1)}
+.sy-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--g1)}
+.sy-row:last-child{border-bottom:none}
+.sy-av{width:34px;height:34px;border-radius:50%;background:var(--accent-l);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #c7d2fe;letter-spacing:.3px}
+.sy-nm{font-weight:600;font-size:13px;color:var(--g8)}
+.sy-rl{font-size:11.5px;color:var(--g4);margin-top:1px}
+.sy-st{font-size:11.5px;font-weight:600;white-space:nowrap}.sy-st.s{color:var(--green)}.sy-st.u{color:var(--amber)}
+.doc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--g1);cursor:pointer;transition:background .1s;border-radius:4px;margin:0 -4px;padding-left:4px;padding-right:4px}
+.doc-row:last-child{border-bottom:none}
+.doc-row:hover{background:var(--g0)}.doc-row:hover .doc-nm{color:var(--accent)}
+.doc-ic{color:var(--g4);flex-shrink:0}
+.doc-nm{font-size:13px;font-weight:500;color:var(--g7);flex:1}
+.doc-ar{color:var(--g3)}
+.ra-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--g1)}
+.ra-row:last-child{border-bottom:none}
+.ra-ic{flex-shrink:0;margin-top:1px;color:var(--g4)}
+.ra-tx{flex:1}
+.ra-ti{font-size:13px;font-weight:600;color:var(--g8);margin-bottom:2px}
+.ra-su{font-size:11.5px;color:var(--g4)}
+
+/* ─────────── SUCCESS BANNER ─────────── */
+.success{display:none;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:11px 14px;margin-bottom:16px;font-size:13px;color:var(--green);font-weight:500;align-items:center;gap:8px}
+.success.show{display:flex}
+
+/* ─────────── COLUMN FILTERS ─────────── */
+.filter-header-row th{padding:6px 10px;background:#fff;border-bottom:1px solid var(--g2);border-top:1px solid var(--g2)}
+.col-filter{width:100%;padding:5px 8px;border:1px solid var(--g2);border-radius:5px;font-size:11.5px;color:var(--g7);outline:none;font-family:var(--font);background:var(--g0);transition:border .14s,box-shadow .14s}
+.col-filter:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(79,110,247,.1);background:#fff}
+.col-filter::placeholder{color:var(--g4)}
+.col-filter-sel{width:100%;padding:5px 24px 5px 8px;border:1px solid var(--g2);border-radius:5px;font-size:11.5px;color:var(--g7);outline:none;appearance:none;background:var(--g0);font-family:var(--font);cursor:pointer;transition:border .14s}
+.col-filter-sel:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(79,110,247,.1)}
+
+/* ─────────── NOTIFIED LINK ─────────── */
+.notified-link{display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 6px;border-radius:6px;transition:background .14s;margin:-3px -6px}
+.notified-link:hover{background:var(--accent-l)}
+.notified-name{font-size:12.5px;font-weight:600;color:var(--g7)}
+.notified-email{font-size:11px;color:var(--accent);margin-top:1px}
+.notified-link:hover .notified-name{color:var(--accent)}
+
+/* ─────────── SUCCESS OVERLAY ─────────── */
+.sc-ov{position:fixed;inset:0;background:#fff;z-index:500;display:none;align-items:center;justify-content:center}
+.sc-ov.open{display:flex}
+.sc-box{max-width:700px;width:90%;padding:0 20px}
+.sc-icon{width:52px;height:52px;border-radius:50%;background:var(--green-bg);border:2px solid var(--green-border);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.sc-title{font-size:26px;font-weight:800;color:var(--g9);letter-spacing:-.5px;line-height:1.25;margin-bottom:14px}
+.sc-sub{font-size:15px;color:var(--g5);line-height:1.6;margin-bottom:36px}
+.sc-sub a{color:var(--accent);text-decoration:none;font-weight:500}
+.sc-sub a:hover{text-decoration:underline}
+.sc-rec-title{font-size:14px;font-weight:700;color:var(--g7);margin-bottom:14px;letter-spacing:-.1px}
+.sc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+.sc-card{border:1px solid var(--g2);border-radius:var(--r2);padding:18px 16px;cursor:pointer;transition:all .15s}
+.sc-card:hover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,.08)}
+.sc-card-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.sc-card-icon.purple{background:#f5f3ff;color:#7c3aed}
+.sc-card-icon.green{background:var(--green-bg);color:var(--green)}
+.sc-card-icon.blue{background:var(--blue-bg);color:var(--blue)}
+.sc-card-name{font-size:13.5px;font-weight:700;color:var(--g8);margin-bottom:6px}
+.sc-card-desc{font-size:12.5px;color:var(--g5);line-height:1.5}
+.sc-done{display:inline-flex;align-items:center;padding:10px 28px;border-radius:30px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background .15s;font-family:var(--font)}
+.sc-done:hover{background:var(--accent-h)}
+
+/* ─────────── TEMPLATE SECTION LABEL ─────────── */
+.tmpl-section-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g4);margin-bottom:8px;margin-top:2px}
+
+/* ─────────── TEMPLATE MANAGER GRID ─────────── */
+.tmpl-manager-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tmpl-manager-card{border:1px solid var(--g2);border-radius:var(--r2);padding:16px;position:relative;transition:border-color .14s,box-shadow .14s;display:flex;flex-direction:column}
+.tmpl-manager-card:hover{border-color:var(--g3);box-shadow:var(--sh)}
+.tmc-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g4);margin-bottom:5px}
+.tmc-name{font-size:13px;font-weight:700;color:var(--g8);margin-bottom:4px;letter-spacing:-.1px;padding-right:48px}
+.tmc-desc{font-size:12px;color:var(--g5);margin-bottom:12px;flex:1}
+.tmc-foot{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tmc-avail{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;white-space:nowrap}
+.tmc-avail.nda{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.tmc-avail.gd{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.tmc-acts{margin-left:auto;display:flex;gap:4px;flex-shrink:0}
+.tmc-custom-badge{position:absolute;top:10px;right:10px;font-size:10px;padding:2px 7px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
+
+/* ─────────── SCROLLBAR ─────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--g3);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ════════════ INLINE SVG DEFS ════════════ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-menu" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-pulse" viewBox="0 0 20 20" fill="none"><path d="M2 10h3l2-5 3 10 2-7 2 4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-portfolio" viewBox="0 0 20 20" fill="none"><rect x="2" y="7" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="ic-esign" viewBox="0 0 20 20" fill="none"><path d="M13.5 3.5a2.121 2.121 0 0 1 3 3L7 16H4v-3L13.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="ic-note" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-ai" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-warrant" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.8 5.5H17l-4.5 3.3 1.7 5.2L10 13l-4.2 3 1.7-5.2L3 7.5h5.2L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.1 4.1l1 1M14.9 14.9l1 1M4.1 15.9l1-1M14.9 5.1l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-support" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 7.5l-3.7-3.7M12.5 7.5l3.7-3.7M12.5 12.5l3.7 3.7M7.5 12.5l-3.7 3.7" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M16 16l-3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-dots" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4.5" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="15.5" r="1.5"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 20 20" fill="none"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 20 20" fill="none"><path d="M15.5 4.5A7.5 7.5 0 1 1 5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.5 4.5V9h-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- dropdown icons -->
+  <symbol id="ic-doc" viewBox="0 0 20 20" fill="none"><path d="M5 3h7l4 4v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v5h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-cert" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="9" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 14l-1 3.5 4-2 4 2L13 14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-sign" viewBox="0 0 20 20" fill="none"><path d="M5 3h7l4 4v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M7 11l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-history" viewBox="0 0 20 20" fill="none"><path d="M2.5 10a7.5 7.5 0 1 0 2-5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.5 4v6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 7v3.5l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 6l8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 20 20" fill="none"><path d="M10 2a5.5 5.5 0 0 1 5.5 5.5c0 3 1.5 4.5 1.5 4.5H3s1.5-1.5 1.5-4.5A5.5 5.5 0 0 1 10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 15a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 20 20" fill="none"><path d="M3.5 5.5h13M8.5 9v5M11.5 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 5.5l.8 10a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9l.8-10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 5.5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 20 20" fill="none"><path d="M10 14V4M6 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <!-- detail page icons -->
+  <symbol id="ic-clipboard" viewBox="0 0 20 20" fill="none"><rect x="4" y="4" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 20 20" fill="none"><circle cx="7.5" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 17c0-3 2.5-5 5.5-5S13 14 13 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="6" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M18 17c0-2.5-1.8-4-4-4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4.5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-check-circle" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ════════════ SIDEBAR ════════════ -->
+<nav class="sb">
+  <div class="sb-brand">
+    <div class="sb-logo">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 7v11h14V7L10 2Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 18v-6h6v6" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+    <div><div class="sb-name">HALO</div><div class="sb-sub">Stride Ventures</div></div>
+    <button class="sb-hbtn"><svg width="18" height="18"><use href="#ic-menu"/></svg></button>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av">RS</div>
+    <div><div class="sb-uname">Rudra Subodh Mantri</div><div class="sb-urole">Associate</div></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Core</div>
+    <div class="nav-item">
+      <svg class="ni" width="16" height="16"><use href="#ic-pulse"/></svg>Pulse
+    </div>
+    <div class="nav-item">
+      <svg class="ni" width="16" height="16"><use href="#ic-portfolio"/></svg>Investment Portfolio
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Tools</div>
+    <div class="nav-item active">
+      <svg class="ni" width="16" height="16"><use href="#ic-esign"/></svg>E-Sign
+    </div>
+    <div class="nav-item">
+      <svg class="ni" width="16" height="16"><use href="#ic-note"/></svg>Stride NoteAI
+    </div>
+    <div class="nav-item">
+      <svg class="ni" width="16" height="16"><use href="#ic-ai"/></svg>CAM AI
+    </div>
+    <div class="nav-item">
+      <svg class="ni" width="16" height="16"><use href="#ic-warrant"/></svg>Warrants AI
+    </div>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-fi"><svg width="15" height="15" style="flex-shrink:0;opacity:.6"><use href="#ic-settings"/></svg>Settings</div>
+    <div class="sb-fi"><svg width="15" height="15" style="flex-shrink:0;opacity:.6"><use href="#ic-support"/></svg>Support</div>
+  </div>
+</nav>
+
+<!-- ════════════ MAIN ════════════ -->
+<main class="main">
+  <div class="ph">
+    <div class="ph-left">
+      <div class="ph-title">Esign</div>
+      <div class="ph-sub" id="totalSub">Total 184 Documents</div>
+    </div>
+    <div class="srch">
+      <svg width="15" height="15" style="color:var(--g4);flex-shrink:0"><use href="#ic-search"/></svg>
+      <input type="text" placeholder="Search portfolios…" oninput="searchTable(this.value)"/>
+    </div>
+    <button class="btn btn-g" onclick="openTemplates()">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+      Templates
+    </button>
+    <button class="btn btn-p" id="phBtn" onclick="openSendNDA()">
+      <svg width="14" height="14"><use href="#ic-plus"/></svg>Send NDA
+    </button>
+  </div>
+
+  <div class="content">
+    <div class="success" id="sBanner">
+      <svg width="15" height="15"><use href="#ic-check-circle"/></svg>
+      NDA sent successfully — the counterparty will receive a signing link shortly.
+    </div>
+    <div class="success" id="sBannerDoc" style="display:none">
+      <svg width="15" height="15"><use href="#ic-check-circle"/></svg>
+      Document sent successfully.
+    </div>
+
+    <!-- Metric cards -->
+    <div class="metrics" id="metricsRow">
+      <div class="mc" onclick="applyFilter('all')">
+        <div class="mc-lbl">Total NDAs</div>
+        <div class="mc-val">184</div>
+        <div class="mc-sub">19 pages</div>
+      </div>
+      <div class="mc comp" onclick="applyFilter('completed')">
+        <div class="mc-lbl">Completed</div>
+        <div class="mc-val">141</div>
+        <div class="mc-sub">77% completion rate</div>
+      </div>
+      <div class="mc wait" onclick="applyFilter('awaiting')">
+        <div class="mc-lbl">Awaiting</div>
+        <div class="mc-val">28</div>
+        <div class="mc-sub">Avg 3.2 days</div>
+      </div>
+      <div class="mc exp" onclick="applyFilter('expired')">
+        <div class="mc-lbl">Expired</div>
+        <div class="mc-val">9</div>
+        <div class="mc-sub">Needs follow-up</div>
+      </div>
+    </div>
+
+    <!-- Panel -->
+    <div class="panel">
+      <div class="doc-tabs">
+        <div class="doc-tab active" id="tabNDA" onclick="switchTab('nda')">NDA</div>
+        <div class="doc-tab" id="tabGen" onclick="switchTab('gen')">General Document</div>
+      </div>
+
+      <!-- NDA section -->
+      <div id="secNDA">
+        <div class="filter-row">
+          <button class="ft active" id="ft-all"       onclick="applyFilter('all')">All (184)</button>
+          <button class="ft"         id="ft-completed" onclick="applyFilter('completed')">Completed (141)</button>
+          <button class="ft"         id="ft-awaiting"  onclick="applyFilter('awaiting')">Awaiting (28)</button>
+          <button class="ft"         id="ft-expired"   onclick="applyFilter('expired')">Expired (9)</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Brand Name<span class="si">▲▼</span></th>
+              <th>Sent To<span class="si">▲▼</span></th>
+              <th>Sent On<span class="si">▲▼</span></th>
+              <th>Status<span class="si">▲▼</span></th>
+              <th>Signatories</th>
+              <th>Notified</th>
+              <th style="width:50px">Actions</th>
+            </tr>
+            <tr class="filter-header-row">
+              <th><input class="col-filter" placeholder="Filter brand…" oninput="onColFilter('brand',this.value)"/></th>
+              <th><input class="col-filter" placeholder="Filter contact…" oninput="onColFilter('sentTo',this.value)"/></th>
+              <th><input class="col-filter" placeholder="Filter date…" oninput="onColFilter('date',this.value)"/></th>
+              <th>
+                <div class="fsel-w" style="width:100%">
+                  <select class="col-filter col-filter-sel" onchange="onColFilter('status',this.value)">
+                    <option value="">All statuses</option>
+                    <option value="completed">Completed</option>
+                    <option value="awaiting">Awaiting</option>
+                    <option value="expired">Expired</option>
+                  </select>
+                </div>
+              </th>
+              <th><input class="col-filter" placeholder="Filter signatory…" oninput="onColFilter('sigs',this.value)"/></th>
+              <th><input class="col-filter" placeholder="Filter name…" oninput="onColFilter('notified',this.value)"/></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ndaTbody"></tbody>
+        </table>
+        <div class="pag">
+          <span style="color:var(--g5)">Page Size:</span>
+          <select><option>10 rows</option><option>20 rows</option></select>
+          <div class="sp"></div>
+          <span id="ndaPageInfo" style="color:var(--g5)">1–5 of 5</span>
+          <div class="pag-btns">
+            <button class="pb" disabled>«</button>
+            <button class="pb" disabled>‹</button>
+            <span class="pag-label">Page 1 of 1</span>
+            <button class="pb" disabled>›</button>
+            <button class="pb" disabled>»</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Document section -->
+      <div id="secGen" style="display:none">
+        <div class="filter-row">
+          <button class="ft active">All (10)</button>
+          <button class="ft">Completed (8)</button>
+          <button class="ft">Awaiting (2)</button>
+          <div class="fr-sp"></div>
+          <button class="btn btn-p btn-sm" onclick="openSendDoc()">
+            <svg width="13" height="13"><use href="#ic-plus"/></svg>Send document
+          </button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name<span class="si">▲▼</span></th>
+              <th>Sent To<span class="si">▲▼</span></th>
+              <th>Valid Till</th>
+              <th>Status<span class="si">▲▼</span></th>
+              <th>Individual Status</th>
+              <th style="width:50px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="genTbody"></tbody>
+        </table>
+        <div class="pag">
+          <span style="color:var(--g5)">Page Size:</span>
+          <select><option>10 rows</option><option>20 rows</option></select>
+          <div class="sp"></div>
+          <span style="color:var(--g5)">1–6 of 13</span>
+          <div class="pag-btns">
+            <button class="pb" disabled>«</button>
+            <button class="pb" disabled>‹</button>
+            <span class="pag-label">Page 1 of 2</span>
+            <button class="pb">›</button>
+            <button class="pb">»</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /panel -->
+  </div><!-- /content -->
+</main>
+
+<!-- ════════════ DROPDOWN MENU ════════════ -->
+<div class="dd" id="ddMenu">
+  <div class="dd-lbl">Documents</div>
+  <div class="dd-item">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-doc"/></svg>Uploaded document
+  </div>
+  <div class="dd-item">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-cert"/></svg>Signing certificate
+  </div>
+  <div class="dd-item">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-sign"/></svg>Signed document
+  </div>
+  <div class="dd-item">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-history"/></svg>View history
+  </div>
+  <div class="dd-sep"></div>
+  <div class="dd-item" id="ddResend">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-mail"/></svg>Resend NDA
+    <span class="cond cond-e">expired only</span>
+  </div>
+  <div class="dd-item" id="ddRemind">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-bell"/></svg>Send reminder
+    <span class="cond cond-a">awaiting</span>
+  </div>
+  <div class="dd-item">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-info"/></svg>Full details
+  </div>
+  <div class="dd-sep"></div>
+  <div class="dd-item danger">
+    <svg class="dd-icon" width="15" height="15"><use href="#ic-trash"/></svg>Delete
+  </div>
+</div>
+
+<!-- ════════════ SEND NDA MODAL (4-step) ════════════ -->
+<div class="ov" id="ovSendNDA" onclick="if(event.target===this)closeOv('ovSendNDA')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div>
+        <div class="mtitle" id="wizTitle">Send NDA — Step 1: Choose Template</div>
+        <div class="msub">4-step wizard · No downloading or re-uploading needed</div>
+      </div>
+      <button class="mclose" onclick="closeOv('ovSendNDA')">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="mbody">
+      <!-- Steps indicator -->
+      <div class="wiz">
+        <div class="ws act" id="ws1"><div class="wdot" id="wd1">1</div><div class="wlbl">Template</div></div>
+        <div class="ws"     id="ws2"><div class="wdot" id="wd2">2</div><div class="wlbl">Fill details</div></div>
+        <div class="ws"     id="ws3"><div class="wdot" id="wd3">3</div><div class="wlbl">Signatories</div></div>
+        <div class="ws"     id="ws4"><div class="wdot" id="wd4">4</div><div class="wlbl">Review & send</div></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="s1">
+        <div class="info-box">
+          <svg width="15" height="15" style="flex-shrink:0;margin-top:1px"><use href="#ic-info"/></svg>
+          Select a template below — it auto-loads into an inline editor on the next step. No downloading or re-uploading needed.
+        </div>
+        <div class="tmpl-grid">
+          <div class="tmpl sel" onclick="pickTmpl(this,'Fund II — Disclosing Party V1')">
+            <div class="tmpl-badge">Most used</div>
+            <div class="tmpl-name">Fund II — Disclosing Party V1</div>
+            <div class="tmpl-desc">One-way NDA · England &amp; Wales</div>
+          </div>
+          <div class="tmpl" onclick="pickTmpl(this,'Fund II — Tripartite NDA V1')">
+            <div class="tmpl-name">Fund II — Tripartite NDA V1</div>
+            <div class="tmpl-desc">Three-party NDA · England &amp; Wales</div>
+          </div>
+          <div class="tmpl" onclick="pickTmpl(this,'Fund 3 — Disclosing Party V1')">
+            <div class="tmpl-name">Fund 3 — Disclosing Party V1</div>
+            <div class="tmpl-desc">One-way NDA · Singapore law</div>
+          </div>
+          <div class="tmpl" onclick="pickTmpl(this,'Fund 3 — Tripartite NDA V1')">
+            <div class="tmpl-name">Fund 3 — Tripartite NDA V1</div>
+            <div class="tmpl-desc">Three-party NDA · Singapore law</div>
+          </div>
+        </div>
+        <div class="upload-zone">
+          <svg width="20" height="20" style="margin:0 auto 6px;color:var(--g4)"><use href="#ic-upload"/></svg>
+          <div class="upload-zone-txt">Upload custom NDA file</div>
+          <div class="upload-zone-sub">PDF or DOCX · max 10 MB</div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="s2" style="display:none">
+        <div style="display:flex;align-items:center;gap:9px;background:var(--g0);border:1px solid var(--g2);border-radius:var(--r);padding:8px 13px;margin-bottom:14px">
+          <span style="font-weight:600;font-size:13px;color:var(--g8)" id="s2tmpl">Fund II — Disclosing Party V1</span>
+          <span style="font-size:11px;background:var(--green-bg);color:var(--green);padding:1px 8px;border-radius:10px;font-weight:600;border:1px solid var(--green-border)">Loaded</span>
+          <button class="btn btn-g btn-sm" style="margin-left:auto">Preview</button>
+        </div>
+        <div class="split">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="fg"><label class="flbl">Disclosing party <span class="req">*</span></label><input class="fi" id="fd" value="Acme Corp Ltd" oninput="lp()"/></div>
+            <div class="fg"><label class="flbl">Receiving party <span class="req">*</span></label><input class="fi" id="fr" value="Stride Ventures" oninput="lp()"/></div>
+            <div class="fg"><label class="flbl">Purpose <span class="req">*</span></label><input class="fi" id="fp" value="Evaluating Series B investment" oninput="lp()"/></div>
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Jurisdiction <span class="req">*</span></label>
+                <div class="fsel-w"><select class="fsel" id="fj" onchange="lp()"><option>England &amp; Wales</option><option>Singapore law</option><option>Delaware law</option></select></div>
+              </div>
+              <div class="fg"><label class="flbl">Fund manager entity <span class="req">*</span></label>
+                <div class="fsel-w"><select class="fsel"><option>Stride Ventures Fund II</option><option>Stride Ventures Fund III</option></select></div>
+              </div>
+            </div>
+            <div class="fg"><label class="flbl">Obligations</label><input class="fi" value="Standard confidentiality obligations" readonly/></div>
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">NDA valid till <span class="req">*</span></label><input class="fi" type="date" value="2028-04-26"/></div>
+              <div class="fg"><label class="flbl">Last date of signing <span class="req">*</span></label><input class="fi" type="date" value="2026-04-30"/></div>
+            </div>
+          </div>
+          <div class="prev-pane">
+            <div class="prev-hdr">
+              Live document preview
+              <span class="auto-tag">Auto-updating</span>
+            </div>
+            <div class="prev-body">
+              This Non-Disclosure Agreement is entered into between<br><br>
+              <span class="prev-hl" id="pv1">ACME CORP LTD</span><br>
+              ("Disclosing Party") and <span class="prev-hl" id="pv2">Stride Ventures</span>
+              ("Receiving Party"), governed under the laws of <span class="prev-hl" id="pv3">England &amp; Wales</span>.<br><br>
+              The purpose of this agreement is to protect confidential information shared in connection with
+              <span class="prev-hl" id="pv4">evaluating a potential business relationship</span> between the parties.<br><br>
+              <span style="color:var(--g3)">§1. Confidential Information means any non-public information…<br>
+              §2. The Receiving Party shall not disclose…<br>
+              §3. This Agreement shall remain in force for two (2) years…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="s3" style="display:none">
+        <div class="sig-card">
+          <div class="sig-card-hdr">
+            <div class="sig-badge int">RM</div>
+            <div><div class="sig-badge-label">Internal Signatory</div><div class="sig-badge-sub">Signs on behalf of your organisation</div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Signatory from Stride <span class="req">*</span></label>
+                <div class="fsel-w"><select class="fsel"><option>Ravneet Mann — Senior Associate</option><option>Tolu Asade — Associate</option><option>Sanatha Kumar — Legal Counsel</option></select></div>
+              </div>
+              <div class="fg"><label class="flbl">Stride SPOCs (notify)</label>
+                <div class="fsel-w"><select class="fsel"><option>Tolu Asade, Sanatha Kumar</option><option>Ravneet Mann only</option></select></div>
+              </div>
+              <div class="fg" style="grid-column:span 2"><label class="flbl">Signing order</label>
+                <div class="fsel-w"><select class="fsel"><option>Any order — all sign simultaneously</option><option>Sequential: internal signs first</option><option>Sequential: counterparty signs first</option></select></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-lbl">Counterparty Recipients (up to 3)</div>
+        <div class="sig-card">
+          <div class="sig-card-hdr">
+            <div class="sig-badge c1">C1</div>
+            <div><div class="sig-badge-label">Counterparty 1 <span style="color:var(--red)">Required</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name <span class="req">*</span></label><input class="fi" value="Alberto Hernandez Flores"/></div>
+              <div class="fg"><label class="flbl">Email address <span class="req">*</span></label><input class="fi" value="alberto@bbva.com"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" value="Head of Partnerships"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="sig-card" style="border-style:dashed;background:var(--g0)">
+          <div class="sig-card-hdr" style="background:transparent">
+            <div class="sig-badge cn">C2</div>
+            <div><div class="sig-badge-label">Counterparty 2 <span style="color:var(--g4);font-weight:400">Optional</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Email address</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" placeholder="Optional"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="sig-card" style="border-style:dashed;background:var(--g0)">
+          <div class="sig-card-hdr" style="background:transparent">
+            <div class="sig-badge cn">C3</div>
+            <div><div class="sig-badge-label">Counterparty 3 <span style="color:var(--g4);font-weight:400">Optional</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Email address</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" placeholder="Optional"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="s4" style="display:none">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:16px">
+          <span style="font-size:15px;font-weight:700;color:var(--g9)">NDA summary</span>
+          <span style="font-size:11px;background:var(--green-bg);color:var(--green);padding:2px 9px;border-radius:10px;font-weight:600;border:1px solid var(--green-border)">Ready to send</span>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-row"><div class="rk">Template</div><div class="rv">Fund II — Disclosing Party V1</div></div>
+          <div class="rev-row"><div class="rk">Company</div><div class="rv">Acme Corp Ltd</div></div>
+          <div class="rev-row"><div class="rk">Jurisdiction</div><div class="rv">England &amp; Wales</div></div>
+          <div class="rev-row"><div class="rk">Fund entity</div><div class="rv">Stride Ventures Fund II</div></div>
+          <div class="rev-row"><div class="rk">Internal signatory</div><div class="rv">Ravneet Mann</div></div>
+          <div class="rev-row"><div class="rk">Counterparties</div><div class="rv">1 recipient — Alberto Hernandez Flores</div></div>
+          <div class="rev-row"><div class="rk">NDA valid till</div><div class="rv">26 Apr 2028</div></div>
+          <div class="rev-row"><div class="rk">Last date of signing</div><div class="rv">30 Apr 2026</div></div>
+        </div>
+        <div class="wn-title">What happens next</div>
+        <div class="wn-row"><div class="wn-num">1</div><div class="wn-txt">Counterparty receives a signing link by email — no account required to sign.</div></div>
+        <div class="wn-row"><div class="wn-num">2</div><div class="wn-txt">Once all counterparties sign, Ravneet Mann is notified to countersign.</div></div>
+        <div class="wn-row"><div class="wn-num">3</div><div class="wn-txt">All parties receive the fully signed document. Dashboard updates automatically.</div></div>
+      </div>
+    </div>
+    <div class="mfooter">
+      <button class="btn btn-g" id="wizBack" style="display:none" onclick="wizPrev()">
+        <svg width="13" height="13"><use href="#ic-back"/></svg>Back
+      </button>
+      <div></div>
+      <button class="btn btn-p" id="wizNext" onclick="wizNext()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEND GENERAL DOCUMENT WIZARD ════════════ -->
+<div class="ov" id="ovSendDoc" onclick="if(event.target===this)closeOv('ovSendDoc')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div>
+        <div class="mtitle" id="gdWizTitle">Send Document — Step 1: Choose Template</div>
+        <div class="msub">4-step wizard · Upload or pick a saved template</div>
+      </div>
+      <button class="mclose" onclick="closeOv('ovSendDoc')">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="mbody">
+      <!-- Steps -->
+      <div class="wiz">
+        <div class="ws act" id="gws1"><div class="wdot" id="gwd1">1</div><div class="wlbl">Template</div></div>
+        <div class="ws"     id="gws2"><div class="wdot" id="gwd2">2</div><div class="wlbl">Fill details</div></div>
+        <div class="ws"     id="gws3"><div class="wdot" id="gwd3">3</div><div class="wlbl">Recipients</div></div>
+        <div class="ws"     id="gws4"><div class="wdot" id="gwd4">4</div><div class="wlbl">Review & send</div></div>
+      </div>
+
+      <!-- GD Step 1: Template -->
+      <div id="gs1">
+        <div class="info-box">
+          <svg width="15" height="15" style="flex-shrink:0;margin-top:1px"><use href="#ic-info"/></svg>
+          Select a saved template or upload a new document. Custom templates you add are available here and in the NDA wizard.
+        </div>
+        <div class="tmpl-section-lbl">General Document Templates</div>
+        <div class="tmpl-grid" id="gdTmplGrid"></div>
+        <div class="tmpl-section-lbl" style="margin-top:16px">NDA Templates (cross-linked)</div>
+        <div class="tmpl-grid" id="gdNdaTmplGrid"></div>
+        <div class="upload-zone" onclick="document.getElementById('gdf').click()">
+          <svg width="20" height="20" style="margin:0 auto 6px;color:var(--g4)"><use href="#ic-upload"/></svg>
+          <div class="upload-zone-txt">Upload custom document file</div>
+          <div class="upload-zone-sub">PDF or DOCX · max 10 MB</div>
+          <input type="file" id="gdf" accept=".pdf,.docx" style="display:none" onchange="gdHandleUpload(this)"/>
+        </div>
+        <div id="gdUploadedName" style="font-size:12px;color:var(--accent);margin-top:4px;display:none"></div>
+      </div>
+
+      <!-- GD Step 2: Fill Details -->
+      <div id="gs2" style="display:none">
+        <div style="display:flex;align-items:center;gap:9px;background:var(--g0);border:1px solid var(--g2);border-radius:var(--r);padding:8px 13px;margin-bottom:14px">
+          <span style="font-weight:600;font-size:13px;color:var(--g8)" id="gs2tmpl">Standard Agreement V1</span>
+          <span style="font-size:11px;background:var(--green-bg);color:var(--green);padding:1px 8px;border-radius:10px;font-weight:600;border:1px solid var(--green-border)">Loaded</span>
+        </div>
+        <div class="fgrid">
+          <div class="fg"><label class="flbl">Company name <span class="req">*</span></label>
+            <div class="fsel-w"><select class="fsel ph" onchange="this.classList.remove('ph')"><option value="" disabled selected>Select</option><option>Alpha Machines</option><option>Liger Mobility</option><option>Garuda Aerospace Ltd</option><option>BBVA</option><option>Unbound Advisors Ltd</option></select></div>
+          </div>
+          <div class="fg"><label class="flbl">Document title <span class="req">*</span></label><input class="fi" placeholder="e.g. Partnership Agreement 2026"/></div>
+          <div class="fg"><label class="flbl">Purpose <span class="req">*</span></label><input class="fi" placeholder="e.g. Formalising collaboration terms"/></div>
+          <div class="fg"><label class="flbl">Jurisdiction</label>
+            <div class="fsel-w"><select class="fsel"><option>England &amp; Wales</option><option>Singapore law</option><option>Delaware law</option><option>Indian law</option></select></div>
+          </div>
+          <div class="fg"><label class="flbl">Valid till <span class="req">*</span></label><input class="fi" type="date" value="2027-04-30"/></div>
+          <div class="fg"><label class="flbl">Last date of signing <span class="req">*</span></label><input class="fi" type="date" value="2026-05-15"/></div>
+          <div class="fg" style="grid-column:span 2"><label class="flbl">Notes / obligations</label><textarea class="ftxt" placeholder="Add any additional notes or obligations…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- GD Step 3: Recipients -->
+      <div id="gs3" style="display:none">
+        <div class="sig-card">
+          <div class="sig-card-hdr">
+            <div class="sig-badge int">RM</div>
+            <div><div class="sig-badge-label">Sender from Stride</div><div class="sig-badge-sub">Signs or sends on behalf of your organisation</div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Sender from Stride <span class="req">*</span></label>
+                <div class="fsel-w"><select class="fsel"><option>Ravneet Mann — Senior Associate</option><option>Fariha Ansari Javed — Associate</option><option>Tolu Asade — Associate</option></select></div>
+              </div>
+              <div class="fg"><label class="flbl">Stride SPOCs (notify)</label>
+                <div class="fsel-w"><select class="fsel"><option>Tolu Asade, Sanatha Kumar</option><option>Ravneet Mann only</option></select></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-lbl">External Recipients (up to 3)</div>
+        <div class="sig-card">
+          <div class="sig-card-hdr">
+            <div class="sig-badge c1">R1</div>
+            <div><div class="sig-badge-label">Recipient 1 <span style="color:var(--red)">Required</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name <span class="req">*</span></label><input class="fi" placeholder="Full name"/></div>
+              <div class="fg"><label class="flbl">Email address <span class="req">*</span></label><input class="fi" placeholder="name@company.com"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" placeholder="e.g. CFO"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="sig-card" style="border-style:dashed;background:var(--g0)">
+          <div class="sig-card-hdr" style="background:transparent">
+            <div class="sig-badge cn">R2</div>
+            <div><div class="sig-badge-label">Recipient 2 <span style="color:var(--g4);font-weight:400">Optional</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Email address</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" placeholder="Optional"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="sig-card" style="border-style:dashed;background:var(--g0)">
+          <div class="sig-card-hdr" style="background:transparent">
+            <div class="sig-badge cn">R3</div>
+            <div><div class="sig-badge-label">Recipient 3 <span style="color:var(--g4);font-weight:400">Optional</span></div></div>
+          </div>
+          <div class="sig-card-body">
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Full name</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Email address</label><input class="fi" placeholder="Optional"/></div>
+              <div class="fg"><label class="flbl">Role / title</label><input class="fi" placeholder="Optional"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GD Step 4: Review & Send -->
+      <div id="gs4" style="display:none">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:16px">
+          <span style="font-size:15px;font-weight:700;color:var(--g9)">Document summary</span>
+          <span style="font-size:11px;background:var(--green-bg);color:var(--green);padding:2px 9px;border-radius:10px;font-weight:600;border:1px solid var(--green-border)">Ready to send</span>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-row"><div class="rk">Template</div><div class="rv" id="gd-rev-tmpl">Standard Agreement V1</div></div>
+          <div class="rev-row"><div class="rk">Document title</div><div class="rv">Partnership Agreement 2026</div></div>
+          <div class="rev-row"><div class="rk">Jurisdiction</div><div class="rv">England &amp; Wales</div></div>
+          <div class="rev-row"><div class="rk">Sender</div><div class="rv">Ravneet Mann</div></div>
+          <div class="rev-row"><div class="rk">Recipients</div><div class="rv">1 recipient added</div></div>
+          <div class="rev-row"><div class="rk">Valid till</div><div class="rv">30 Apr 2027</div></div>
+          <div class="rev-row"><div class="rk">Last date of signing</div><div class="rv">15 May 2026</div></div>
+        </div>
+        <div class="wn-title">What happens next</div>
+        <div class="wn-row"><div class="wn-num">1</div><div class="wn-txt">Recipient receives a signing link by email — no account required to sign.</div></div>
+        <div class="wn-row"><div class="wn-num">2</div><div class="wn-txt">Once all recipients sign, Ravneet Mann is notified automatically.</div></div>
+        <div class="wn-row"><div class="wn-num">3</div><div class="wn-txt">All parties receive the fully signed document. Dashboard updates automatically.</div></div>
+      </div>
+    </div>
+    <div class="mfooter">
+      <button class="btn btn-g" id="gdWizBack" style="display:none" onclick="gdPrev()">
+        <svg width="13" height="13"><use href="#ic-back"/></svg>Back
+      </button>
+      <div></div>
+      <button class="btn btn-p" id="gdWizNext" onclick="gdNext()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TEMPLATES MANAGER ════════════ -->
+<div class="ov" id="ovTemplates" onclick="if(event.target===this)closeOv('ovTemplates')">
+  <div class="modal" style="width:900px;max-height:88vh" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div>
+        <div class="mtitle">Templates</div>
+        <div class="msub">Manage reusable templates for NDA and General Documents — available in both send wizards</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn btn-p btn-sm" onclick="openAddTemplate()">
+          <svg width="13" height="13"><use href="#ic-plus"/></svg>Add template
+        </button>
+        <button class="mclose" onclick="closeOv('ovTemplates')">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mbody" style="padding:0">
+      <!-- Template type tabs -->
+      <div class="doc-tabs" style="padding:0 20px">
+        <div class="doc-tab active" id="ttabAll"  onclick="switchTmplTab('all')">All Templates</div>
+        <div class="doc-tab"        id="ttabNDA"  onclick="switchTmplTab('nda')">NDA</div>
+        <div class="doc-tab"        id="ttabGD"   onclick="switchTmplTab('gd')">General Document</div>
+      </div>
+      <div style="padding:18px 20px">
+        <div class="tmpl-manager-grid" id="tmplManagerGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ADD / EDIT TEMPLATE DRAWER ════════════ -->
+<div class="ov ov-r" id="ovAddTemplate" onclick="if(event.target===this)closeOv('ovAddTemplate')">
+  <div class="drawer" onclick="event.stopPropagation()" style="width:480px">
+    <div class="dhdr">
+      <div class="dtitle" id="addTmplTitle">Add Custom Template</div>
+      <button class="mclose" onclick="closeOv('ovAddTemplate')">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dbody">
+      <div class="fg"><label class="flbl">Template name <span class="req">*</span></label><input class="fi" id="at-name" placeholder="e.g. Fund III — Receiving Party NDA V2"/></div>
+      <div class="fg"><label class="flbl">Template type <span class="req">*</span></label>
+        <div class="fsel-w"><select class="fsel" id="at-type" onchange="toggleJuri()">
+          <option value="nda">NDA</option>
+          <option value="gd">General Document</option>
+        </select></div>
+      </div>
+      <div class="fg"><label class="flbl">Description <span class="req">*</span></label><input class="fi" id="at-desc" placeholder="e.g. One-way NDA · England & Wales"/></div>
+      <div class="fg" id="at-juri-row"><label class="flbl">Jurisdiction</label>
+        <div class="fsel-w"><select class="fsel" id="at-juri"><option>England &amp; Wales</option><option>Singapore law</option><option>Delaware law</option><option>Indian law</option><option>UAE law</option></select></div>
+      </div>
+      <div class="fg"><label class="flbl">Category tag</label><input class="fi" id="at-tag" placeholder="e.g. Fund II, Cross-border, Tripartite…"/></div>
+      <div class="fg">
+        <label class="flbl">Upload template file <span class="req">*</span></label>
+        <div class="upload-zone" onclick="document.getElementById('at-file').click()" style="padding:22px">
+          <svg width="20" height="20" style="margin:0 auto 6px;color:var(--g4)"><use href="#ic-upload"/></svg>
+          <div class="upload-zone-txt">Upload template file</div>
+          <div class="upload-zone-sub">PDF or DOCX · max 10 MB</div>
+          <input type="file" id="at-file" accept=".pdf,.docx" style="display:none" onchange="atHandleFile(this)"/>
+        </div>
+        <div id="at-file-name" style="font-size:12px;color:var(--accent);margin-top:4px;display:none"></div>
+      </div>
+      <div class="fg">
+        <label class="flbl">Availability</label>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g6);cursor:pointer">
+            <input type="checkbox" id="at-avail-nda" style="width:14px;height:14px;accent-color:var(--accent)"/> Show in NDA wizard
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g6);cursor:pointer">
+            <input type="checkbox" id="at-avail-gd" checked style="width:14px;height:14px;accent-color:var(--accent)"/> Show in General Document wizard
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="dfooter">
+      <button class="btn btn-g" onclick="closeOv('ovAddTemplate')">Cancel</button>
+      <button class="btn btn-p" onclick="saveTemplate()">Save template</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ NDA DETAIL PAGE ════════════ -->
+<div class="det-ov" id="detOv">
+  <div class="det-bar">
+    <button class="back-btn" onclick="closeDetail()">
+      <svg width="15" height="15"><use href="#ic-back"/></svg>Back to E-Sign
+    </button>
+    <span style="color:var(--g2);font-size:18px;font-weight:200">|</span>
+    <span style="font-size:12.5px;color:var(--g4)" id="detCrumb">NDA Detail</span>
+  </div>
+  <div class="det-body">
+    <div class="det-hero">
+      <div class="dh-l">
+        <div class="dh-av" id="dAv">BB</div>
+        <div>
+          <div class="dh-co" id="dCo">BBVA</div>
+          <div class="dh-sub" id="dSub">Banking · Spain</div>
+          <div class="dh-tags">
+            <span class="badge" id="dBadge">Completed</span>
+            <span class="dh-tag" id="dSec">Banking</span>
+            <span class="dh-tag">International</span>
+            <span class="dh-tag">GDPR</span>
+          </div>
+        </div>
+      </div>
+      <div class="dh-acts">
+        <button class="btn btn-g btn-sm">
+          <svg width="13" height="13"><use href="#ic-download"/></svg>Download PDF
+        </button>
+        <button class="btn btn-p btn-sm">
+          <svg width="13" height="13"><use href="#ic-refresh"/></svg>Renew NDA
+        </button>
+      </div>
+    </div>
+
+    <div class="det-meta">
+      <div class="dm"><div class="dm-lbl">NDA Reference</div><div class="dm-val" id="dRef">NDA-2026-0047</div></div>
+      <div class="dm"><div class="dm-lbl">Sent On</div><div class="dm-val" id="dSent">26 Mar 2026</div></div>
+      <div class="dm"><div class="dm-lbl">Completed</div><div class="dm-val" id="dComp">29 Mar 2026</div></div>
+      <div class="dm"><div class="dm-lbl">Expires</div><div class="dm-val" id="dExp">26 Mar 2028</div></div>
+    </div>
+
+    <div class="det-grid">
+      <div class="dc">
+        <div class="dc-title">Signatories</div>
+        <div id="dSigs"></div>
+      </div>
+      <div class="dc">
+        <div class="dc-title">Documents</div>
+        <div class="doc-row">
+          <svg class="doc-ic" width="15" height="15"><use href="#ic-doc"/></svg>
+          <span class="doc-nm">Uploaded document</span>
+          <svg class="doc-ar" width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="doc-row">
+          <svg class="doc-ic" width="15" height="15"><use href="#ic-cert"/></svg>
+          <span class="doc-nm">Signing certificate</span>
+          <svg class="doc-ar" width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="doc-row">
+          <svg class="doc-ic" width="15" height="15"><use href="#ic-sign"/></svg>
+          <span class="doc-nm">Signed document</span>
+          <svg class="doc-ar" width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="doc-row">
+          <svg class="doc-ic" width="15" height="15"><use href="#ic-history"/></svg>
+          <span class="doc-nm">View history</span>
+          <svg class="doc-ar" width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dc" style="grid-column:span 2">
+        <div class="dc-title">Recommended Actions</div>
+        <div class="ra-row">
+          <svg class="ra-ic" width="15" height="15"><use href="#ic-clipboard"/></svg>
+          <div class="ra-tx"><div class="ra-ti" id="ra1">Draft GDPR data processing addendum</div><div class="ra-su">Required before any data exchange can begin</div></div>
+          <button class="btn btn-g btn-sm">Start</button>
+        </div>
+        <div class="ra-row">
+          <svg class="ra-ic" width="15" height="15"><use href="#ic-mail"/></svg>
+          <div class="ra-tx"><div class="ra-ti" id="ra2">Send partnership check-in</div><div class="ra-su" id="ra2s">25 days since signing with no recorded follow-up</div></div>
+          <button class="btn btn-g btn-sm">Compose</button>
+        </div>
+        <div class="ra-row">
+          <svg class="ra-ic" width="15" height="15"><use href="#ic-users"/></svg>
+          <div class="ra-tx"><div class="ra-ti" id="ra3">Create relationship summary</div><div class="ra-su">Compile agreements, contacts, and engagement history</div></div>
+          <button class="btn btn-g btn-sm">Create</button>
+        </div>
+        <div class="ra-row">
+          <svg class="ra-ic" width="15" height="15"><use href="#ic-clock"/></svg>
+          <div class="ra-tx"><div class="ra-ti">Confirm renewal reminder</div><div class="ra-su" id="ra4s">Renewal reminder set 1 month before expiry</div></div>
+          <button class="btn btn-g btn-sm">Review</button>
+        </div>
+        <div class="ra-row" style="border-bottom:none">
+          <svg class="ra-ic" width="15" height="15" style="color:var(--red)"><use href="#ic-trash"/></svg>
+          <div class="ra-tx"><div class="ra-ti" style="color:var(--red)">Void / delete this NDA</div><div class="ra-su">Destructive action — understand implications first</div></div>
+          <button class="btn btn-red btn-sm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEND SUCCESS OVERLAY ════════════ -->
+<div class="sc-ov" id="ovSuccess">
+  <div class="sc-box">
+    <div class="sc-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M5 13l4 4L19 7" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="sc-title" id="sc-title">NDA was successfully sent for signature</div>
+    <div class="sc-sub">
+      Each recipient will receive a PDF copy once the agreement is completed.
+      You can track activity in your <a href="#" onclick="closeSC();return false">Documents list</a>.
+    </div>
+
+    <div class="sc-rec-title">Recommended actions</div>
+    <div class="sc-cards">
+      <div class="sc-card" onclick="closeSC();openSendNDA()">
+        <div class="sc-card-icon purple">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="2" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="8" y="6" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="sc-card-name">Create a template</div>
+        <div class="sc-card-desc">Create a reusable document you can send to others for signing.</div>
+      </div>
+      <div class="sc-card" onclick="closeSC()">
+        <div class="sc-card-icon green">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="4" fill="var(--green-bg)" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12.5 14l1 1 2-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 7h5M6 10h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sc-card-name">Manage agreements</div>
+        <div class="sc-card-desc">Track agreement status, access audit trails, send reminders, and more.</div>
+      </div>
+      <div class="sc-card" onclick="closeSC();openSendNDA()">
+        <div class="sc-card-icon blue">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 3h8l4 4v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 16l-1.5-1.5M11 9l-5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M12 3v5h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="sc-card-name">Send another NDA</div>
+        <div class="sc-card-desc">Request signatures on another document.</div>
+      </div>
+    </div>
+
+    <button class="sc-done" onclick="closeSC()">Done</button>
+  </div>
+</div>
+
+<script>
+// ── TEMPLATES DATA ──
+const TEMPLATES=[
+  {id:'t1',name:'Fund II — Disclosing Party V1',type:'nda',desc:'One-way NDA · England & Wales',juri:'England & Wales',tag:'Fund II',custom:false,availNDA:true,availGD:false},
+  {id:'t2',name:'Fund II — Tripartite NDA V1',type:'nda',desc:'Three-party NDA · England & Wales',juri:'England & Wales',tag:'Fund II',custom:false,availNDA:true,availGD:false},
+  {id:'t3',name:'Fund 3 — Disclosing Party V1',type:'nda',desc:'One-way NDA · Singapore law',juri:'Singapore law',tag:'Fund 3',custom:false,availNDA:true,availGD:false},
+  {id:'t4',name:'Fund 3 — Tripartite NDA V1',type:'nda',desc:'Three-party NDA · Singapore law',juri:'Singapore law',tag:'Fund 3',custom:false,availNDA:true,availGD:false},
+  {id:'t5',name:'Standard Agreement V1',type:'gd',desc:'General commercial agreement template',juri:'England & Wales',tag:'General',custom:false,availNDA:false,availGD:true},
+  {id:'t6',name:'Partnership Agreement V1',type:'gd',desc:'Formal partnership document template',juri:'England & Wales',tag:'Partnership',custom:false,availNDA:false,availGD:true},
+  {id:'t7',name:'Term Sheet V1',type:'gd',desc:'Investment term sheet template',juri:'Delaware law',tag:'Investment',custom:false,availNDA:false,availGD:true},
+];
+
+// ── NDA DATA ──
+const NDA=[
+  {id:1,brand:'Alpha Machines',sector:'Manufacturing',sentTo:'Abakar Saidov',date:'20 Apr 2026',status:'awaiting',sigs:[{i:'RM',n:'Ravneet Mann',s:'signed'},{i:'AS',n:'Abakar Saidov',s:'unopened'}],notified:{init:'YA',name:'Yasha Anand',email:'yasha.anand@strideventures.in'},ref:'NDA-2026-0051',expires:'20 Apr 2028',sub:'Industrial Equipment · Manufacturing · UAE'},
+  {id:2,brand:'Liger Mobility',sector:'EV / Mobility',sentTo:'Ashutosh Upadhyay',date:'15 Apr 2026',status:'completed',sigs:[{i:'PM',n:'Purvasha M.',s:'signed'},{i:'AU',n:'Ashutosh U.',s:'signed'}],notified:{init:'RJ',name:'Ravneet Mann',email:'ravneet.mann@strideventures.in'},ref:'NDA-2026-0050',expires:'15 Apr 2028',sub:'Electric Vehicles · Mobility · India'},
+  {id:3,brand:'Garuda Aerospace Ltd',sector:'Aerospace',sentTo:'Shyamkumar S',date:'11 Apr 2026',status:'expired',sigs:[{i:'AP',n:'Apoorva Sharma',s:'unopened'},{i:'SS',n:'Shyamkumar S',s:'signed'}],notified:{init:'SK',name:'Sanatha Kumar',email:'sanatha.kumar@strideventures.in'},ref:'NDA-2026-0049',expires:'11 Apr 2024',sub:'Aerospace & Defence · India'},
+  {id:4,brand:'BBVA',sector:'Banking',sentTo:'Alberto H. Flores',date:'26 Mar 2026',status:'completed',sigs:[{i:'RM',n:'Ravneet Mann',s:'signed'},{i:'AH',n:'Alberto H. Flores',s:'signed'},{i:'SK',n:'Sanatha Kumar',s:'signed'}],notified:{init:'TA',name:'Tolu Asade',email:'tolu.asade@strideventures.in'},ref:'NDA-2026-0047',expires:'26 Mar 2028',sub:'Banco Bilbao Vizcaya Argentaria · Banking · Spain'},
+  {id:5,brand:'Unbound Advisors Ltd',sector:'Finance',sentTo:'Hasan Veli Kundi',date:'13 Apr 2026',status:'completed',sigs:[{i:'FA',n:'Fariha Ansari',s:'signed'},{i:'HK',n:'Hasan Kundi',s:'signed'}],notified:{init:'VS',name:'Varsha Singh',email:'varsha.singh@strideventures.in'},ref:'NDA-2026-0048',expires:'13 Apr 2028',sub:'Investment Advisory · Finance · UK'},
+];
+const GEN=[
+  {name:'Stride NDA_SCB Signed.pdf',sentTo:'Fariha Ansari Javed',valid:'30 Mar 2027',status:'completed',indiv:'Fariha Ansari Javed: Signed'},
+  {name:'NDA renewal Stride Ventures Limited 22.03.2026.pdf',sentTo:'Purvasha Mansharamani',valid:'22 Apr 2027',status:'completed',indiv:'Purvasha Mansharamani: Signed'},
+  {name:'SVL Receiving Party NDA 2026 - Vennre Signed.pdf',sentTo:'Fariha Ansari Javed',valid:'05 Mar 2027',status:'completed',indiv:'Fariha Ansari Javed: Signed'},
+  {name:'SVL - Floranow NDA EV March 2026 Signed.pdf',sentTo:'Fariha Ansari Javed',valid:'05 Mar 2027',status:'completed',indiv:'Fariha Ansari Javed: Signed'},
+  {name:'SVL Receiving Party NDA 2026 - CredX Signed.pdf',sentTo:'Fariha Ansari Javed',valid:'03 Mar 2027',status:'awaiting',indiv:'Fariha Ansari Javed: Unopened'},
+  {name:'Stride - Enhance - Waiver Letter.pdf',sentTo:'Purvasha Mansharamani',valid:'03 Dec 2026',status:'completed',indiv:'Purvasha Mansharamani: Signed'},
+];
+
+function badge(s){const m={completed:['bc','Completed'],awaiting:['ba','Awaiting'],expired:['be','Expired'],inprogress:['bi','In Progress']};const[c,l]=m[s]||m.completed;return`<span class="badge ${c}">${l}</span>`;}
+
+let activeStatusFilter='all';
+let colFilters={brand:'',sentTo:'',date:'',status:'',sigs:'',notified:''};
+
+function applyAllFilters(){
+  const rows=activeStatusFilter==='all'?NDA:NDA.filter(r=>r.status===activeStatusFilter);
+  const filtered=rows.filter(r=>{
+    const cf=colFilters;
+    if(cf.brand    && !r.brand.toLowerCase().includes(cf.brand.toLowerCase()))return false;
+    if(cf.sentTo   && !r.sentTo.toLowerCase().includes(cf.sentTo.toLowerCase()))return false;
+    if(cf.date     && !r.date.toLowerCase().includes(cf.date.toLowerCase()))return false;
+    if(cf.status   && r.status!==cf.status)return false;
+    if(cf.sigs     && !r.sigs.map(s=>s.n).join(' ').toLowerCase().includes(cf.sigs.toLowerCase()))return false;
+    if(cf.notified && !r.notified.name.toLowerCase().includes(cf.notified.toLowerCase()))return false;
+    return true;
+  });
+  renderNDARows(filtered);
+}
+
+function renderNDA(f){
+  activeStatusFilter=f;
+  colFilters={brand:'',sentTo:'',date:'',status:'',sigs:'',notified:''};
+  document.querySelectorAll('.col-filter').forEach(i=>{i.value='';});
+  applyAllFilters();
+  document.getElementById('ndaPageInfo').textContent=`1–${NDA.length} of ${NDA.length}`;
+  ['all','completed','awaiting','expired'].forEach(x=>{const el=document.getElementById('ft-'+x);if(el)el.classList.toggle('active',x===f);});
+}
+
+function renderNDARows(rows){
+  document.getElementById('ndaTbody').innerHTML=rows.map(r=>`
+    <tr onclick="openDetail(${r.id})">
+      <td><div class="brand-name">${r.brand}</div><div class="brand-sec">${r.sector}</div></td>
+      <td style="color:var(--g6);font-size:13px">${r.sentTo}</td>
+      <td style="color:var(--g5);font-size:13px;white-space:nowrap">${r.date}</td>
+      <td>${badge(r.status)}</td>
+      <td><div class="sig-list">${r.sigs.map(s=>`<div class="sig-row"><div class="sdot ${s.s==='signed'?'s':'u'}"></div><span>${s.n}: ${s.s}</span></div>`).join('')}</div></td>
+      <td onclick="event.stopPropagation()">
+        <a href="mailto:${r.notified.email}" class="notified-link" title="${r.notified.name}\n${r.notified.email}">
+          <div class="av-sm">${r.notified.init}</div>
+          <div class="notified-info"><div class="notified-name">${r.notified.name}</div><div class="notified-email">${r.notified.email}</div></div>
+        </a>
+      </td>
+      <td onclick="event.stopPropagation()"><button class="mbtn" onclick="openDD(event,${r.id})"><svg width="14" height="14"><use href="#ic-dots"/></svg></button></td>
+    </tr>`).join('');
+  document.getElementById('ndaPageInfo').textContent=`1–${rows.length} of ${rows.length}`;
+}
+
+function renderGen(){
+  document.getElementById('genTbody').innerHTML=GEN.map(r=>`
+    <tr>
+      <td style="font-size:12.5px;color:var(--g7);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.name}</td>
+      <td style="color:var(--g6);font-size:13px">${r.sentTo}</td>
+      <td style="color:var(--g5);font-size:13px;white-space:nowrap">${r.valid}</td>
+      <td>${badge(r.status)}</td>
+      <td style="font-size:12.5px;color:var(--g5)">${r.indiv}</td>
+      <td><button class="mbtn" onclick="openDD(event,-1)"><svg width="14" height="14"><use href="#ic-dots"/></svg></button></td>
+    </tr>`).join('');
+}
+
+function applyFilter(f){renderNDA(f);}
+function onColFilter(field,val){colFilters[field]=val;applyAllFilters();}
+function searchTable(q){const v=q.toLowerCase();[...document.querySelectorAll('#ndaTbody tr,...#genTbody tr')].forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(v)?'':'none';});}
+
+function switchTab(t){
+  document.getElementById('tabNDA').classList.toggle('active',t==='nda');
+  document.getElementById('tabGen').classList.toggle('active',t==='gen');
+  document.getElementById('secNDA').style.display=t==='nda'?'':'none';
+  document.getElementById('secGen').style.display=t==='gen'?'':'none';
+  document.getElementById('metricsRow').style.display=t==='nda'?'':'none';
+  document.getElementById('totalSub').textContent=t==='nda'?'Total 184 Documents':'Total 13 Documents';
+  const btn=document.getElementById('phBtn');
+  btn.innerHTML=(t==='nda'?'<svg width="14" height="14"><use href="#ic-plus"/></svg>Send NDA':'<svg width="14" height="14"><use href="#ic-plus"/></svg>Send document');
+  btn.onclick=t==='nda'?openSendNDA:openSendDoc;
+}
+
+function openDD(e,id){
+  e.stopPropagation();
+  const r=NDA.find(x=>x.id===id);
+  document.getElementById('ddResend').style.display=r&&r.status==='expired'?'flex':'none';
+  document.getElementById('ddRemind').style.display=r&&r.status==='awaiting'?'flex':'none';
+  const m=document.getElementById('ddMenu');
+  m.style.left=Math.min(e.clientX-50,window.innerWidth-220)+'px';
+  m.style.top=Math.min(e.clientY+6,window.innerHeight-310)+'px';
+  m.classList.add('open');
+}
+document.addEventListener('click',()=>document.getElementById('ddMenu').classList.remove('open'));
+
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+function closeSC(){document.getElementById('ovSuccess').classList.remove('open');}
+
+// ── WIZARD ──
+let wStep=1;
+const wTitles=['','Send NDA — Step 1: Choose Template','Send NDA — Step 2: Fill Details Inline','Send NDA — Step 3: Signatories','Send NDA — Step 4: Review & Send'];
+function openSendNDA(){wStep=1;renderWiz();document.getElementById('ovSendNDA').classList.add('open');}
+function renderWiz(){
+  for(let i=1;i<=4;i++){
+    document.getElementById('s'+i).style.display=i===wStep?'':'none';
+    const d=document.getElementById('wd'+i),w=document.getElementById('ws'+i);
+    w.className='ws'+(i<wStep?' done':i===wStep?' act':'');
+    d.textContent=i<wStep?'✓':i;
+  }
+  document.getElementById('wizBack').style.display=wStep>1?'':'none';
+  const nb=document.getElementById('wizNext');
+  if(wStep===4){nb.textContent='Send NDA';nb.style.background='var(--green)';}
+  else{nb.textContent='Continue';nb.style.background='';}
+  document.getElementById('wizTitle').textContent=wTitles[wStep];
+}
+function wizNext(){
+  if(wStep===4){
+    closeOv('ovSendNDA');
+    const tmpl=document.getElementById('s2tmpl').textContent;
+    document.getElementById('sc-title').textContent=`"${tmpl}" was successfully sent for signature`;
+    document.getElementById('ovSuccess').classList.add('open');
+    wStep=1;return;
+  }
+  wStep++;renderWiz();
+}
+function wizPrev(){if(wStep>1){wStep--;renderWiz();}}
+function pickTmpl(el,n){document.querySelectorAll('.tmpl').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');document.getElementById('s2tmpl').textContent=n;}
+function lp(){
+  document.getElementById('pv1').textContent=(document.getElementById('fd').value||'—').toUpperCase();
+  document.getElementById('pv2').textContent=document.getElementById('fr').value||'—';
+  document.getElementById('pv3').textContent=document.getElementById('fj').value||'—';
+  document.getElementById('pv4').textContent=(document.getElementById('fp').value||'—').toLowerCase();
+}
+
+// ── GD WIZARD ──
+let gdStep=1;
+let gdSelectedTmpl='Standard Agreement V1';
+const gdTitles=['','Send Document — Step 1: Choose Template','Send Document — Step 2: Fill Details','Send Document — Step 3: Recipients','Send Document — Step 4: Review & Send'];
+
+function openSendDoc(){
+  gdStep=1;
+  renderWizardTmpls();
+  renderGdWiz();
+  document.getElementById('ovSendDoc').classList.add('open');
+}
+
+function renderGdWiz(){
+  for(let i=1;i<=4;i++){
+    document.getElementById('gs'+i).style.display=i===gdStep?'':'none';
+    const d=document.getElementById('gwd'+i),w=document.getElementById('gws'+i);
+    w.className='ws'+(i<gdStep?' done':i===gdStep?' act':'');
+    d.textContent=i<gdStep?'✓':i;
+  }
+  document.getElementById('gdWizBack').style.display=gdStep>1?'':'none';
+  const nb=document.getElementById('gdWizNext');
+  if(gdStep===4){nb.textContent='Send Document';nb.style.background='var(--green)';}
+  else{nb.textContent='Continue';nb.style.background='';}
+  document.getElementById('gdWizTitle').textContent=gdTitles[gdStep];
+}
+
+function gdNext(){
+  if(gdStep===4){
+    closeOv('ovSendDoc');
+    document.getElementById('sc-title').textContent=`"${gdSelectedTmpl}" was successfully sent for signature`;
+    document.getElementById('ovSuccess').classList.add('open');
+    gdStep=1;return;
+  }
+  gdStep++;renderGdWiz();
+}
+function gdPrev(){if(gdStep>1){gdStep--;renderGdWiz();}}
+
+function pickGdTmpl(el,n){
+  document.querySelectorAll('#gs1 .tmpl').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  gdSelectedTmpl=n;
+  document.getElementById('gs2tmpl').textContent=n;
+  document.getElementById('gd-rev-tmpl').textContent=n;
+}
+
+function gdHandleUpload(input){
+  const f=input.files[0];if(!f)return;
+  const el=document.getElementById('gdUploadedName');
+  el.textContent='Uploaded: '+f.name;el.style.display='block';
+  gdSelectedTmpl=f.name;
+}
+
+// ── TEMPLATES MANAGER ──
+function openTemplates(){
+  renderTmplManagerGrid('all');
+  document.getElementById('ttabAll').classList.add('active');
+  document.getElementById('ttabNDA').classList.remove('active');
+  document.getElementById('ttabGD').classList.remove('active');
+  document.getElementById('ovTemplates').classList.add('open');
+}
+
+function switchTmplTab(t){
+  document.getElementById('ttabAll').classList.toggle('active',t==='all');
+  document.getElementById('ttabNDA').classList.toggle('active',t==='nda');
+  document.getElementById('ttabGD').classList.toggle('active',t==='gd');
+  renderTmplManagerGrid(t);
+}
+
+function renderTmplManagerGrid(filter){
+  const list=filter==='all'?TEMPLATES:TEMPLATES.filter(t=>t.type===filter);
+  const g=document.getElementById('tmplManagerGrid');
+  if(!list.length){
+    g.innerHTML='<div style="grid-column:span 3;color:var(--g4);font-size:13px;padding:30px 0;text-align:center">No templates found. Click "+ Add template" to create one.</div>';
+    return;
+  }
+  g.innerHTML=list.map(t=>`
+    <div class="tmpl-manager-card">
+      ${t.custom?'<div class="tmc-custom-badge">Custom</div>':''}
+      <div class="tmc-type">${t.type==='nda'?'NDA':'General Document'}</div>
+      <div class="tmc-name">${t.name}</div>
+      <div class="tmc-desc">${t.desc}</div>
+      <div class="tmc-foot">
+        ${t.availNDA?'<span class="tmc-avail nda">NDA wizard</span>':''}
+        ${t.availGD?'<span class="tmc-avail gd">GD wizard</span>':''}
+        ${t.custom?`<div class="tmc-acts">
+          <button class="btn-icon" style="width:26px;height:26px" onclick="deleteTemplate('${t.id}')">
+            <svg width="13" height="13"><use href="#ic-trash"/></svg>
+          </button></div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ── ADD TEMPLATE ──
+function openAddTemplate(){
+  document.getElementById('at-name').value='';
+  document.getElementById('at-desc').value='';
+  document.getElementById('at-tag').value='';
+  document.getElementById('at-file-name').style.display='none';
+  document.getElementById('at-avail-nda').checked=false;
+  document.getElementById('at-avail-gd').checked=true;
+  document.getElementById('at-type').value='nda';
+  toggleJuri();
+  document.getElementById('ovAddTemplate').classList.add('open');
+}
+
+function toggleJuri(){
+  const t=document.getElementById('at-type').value;
+  document.getElementById('at-avail-nda').checked=t==='nda';
+  document.getElementById('at-avail-gd').checked=t==='gd';
+}
+
+function atHandleFile(input){
+  const f=input.files[0];
+  const el=document.getElementById('at-file-name');
+  el.textContent=f?f.name:'';
+  el.style.display=f?'block':'none';
+}
+
+function saveTemplate(){
+  const name=document.getElementById('at-name').value.trim();
+  if(!name){document.getElementById('at-name').focus();return;}
+  const type=document.getElementById('at-type').value;
+  const desc=document.getElementById('at-desc').value.trim()||'Custom template';
+  const juri=document.getElementById('at-juri').value;
+  const tag=document.getElementById('at-tag').value.trim();
+  const availNDA=document.getElementById('at-avail-nda').checked;
+  const availGD=document.getElementById('at-avail-gd').checked;
+  TEMPLATES.push({id:'c'+Date.now(),name,type,desc,juri,tag,custom:true,availNDA,availGD});
+  closeOv('ovAddTemplate');
+  const activeTab=document.querySelector('#ovTemplates .doc-tab.active');
+  const tabId=activeTab?activeTab.id:'ttabAll';
+  const filter=tabId==='ttabNDA'?'nda':tabId==='ttabGD'?'gd':'all';
+  renderTmplManagerGrid(filter);
+  renderWizardTmpls();
+}
+
+function deleteTemplate(id){
+  const i=TEMPLATES.findIndex(t=>t.id===id);
+  if(i>-1){TEMPLATES.splice(i,1);}
+  const activeTab=document.querySelector('#ovTemplates .doc-tab.active');
+  const tabId=activeTab?activeTab.id:'ttabAll';
+  const filter=tabId==='ttabNDA'?'nda':tabId==='ttabGD'?'gd':'all';
+  renderTmplManagerGrid(filter);
+  renderWizardTmpls();
+}
+
+function renderWizardTmpls(){
+  const gdGrid=document.getElementById('gdTmplGrid');
+  const gdNdaGrid=document.getElementById('gdNdaTmplGrid');
+  if(gdGrid){
+    const gdTmpls=TEMPLATES.filter(t=>t.availGD);
+    gdGrid.innerHTML=gdTmpls.length?gdTmpls.map((t,i)=>`
+      <div class="tmpl${i===0?' sel':''}" onclick="pickGdTmpl(this,'${t.name.replace(/'/g,"\\'")}')">
+        ${i===0?'<div class="tmpl-badge">Most used</div>':''}
+        <div class="tmpl-name">${t.name}</div>
+        <div class="tmpl-desc">${t.desc}</div>
+      </div>`).join(''):'<div style="color:var(--g4);font-size:12.5px;grid-column:span 2">No GD templates. Add one via Templates manager.</div>';
+    if(gdTmpls.length)gdSelectedTmpl=gdTmpls[0].name;
+  }
+  if(gdNdaGrid){
+    const ndaTmpls=TEMPLATES.filter(t=>t.availNDA);
+    gdNdaGrid.innerHTML=ndaTmpls.map(t=>`
+      <div class="tmpl" onclick="pickGdTmpl(this,'${t.name.replace(/'/g,"\\'")}')">
+        <div class="tmpl-name">${t.name}</div>
+        <div class="tmpl-desc">${t.desc}</div>
+      </div>`).join('');
+  }
+}
+
+// ── DETAIL ──
+function openDetail(id){
+  const r=NDA.find(d=>d.id===id);
+  document.getElementById('dAv').textContent=r.brand.slice(0,2).toUpperCase();
+  document.getElementById('dCo').textContent=r.brand;
+  document.getElementById('dSub').textContent=r.sub;
+  document.getElementById('detCrumb').textContent=r.brand;
+  document.getElementById('dSec').textContent=r.sector;
+  const bm={completed:['bc','Completed'],awaiting:['ba','Awaiting'],expired:['be','Expired']};
+  const[bc,bl]=bm[r.status]||bm.completed;
+  const b=document.getElementById('dBadge');b.className='badge '+bc;b.textContent=bl;
+  document.getElementById('dRef').textContent=r.ref;
+  document.getElementById('dSent').textContent=r.date;
+  document.getElementById('dComp').textContent=r.status==='completed'?r.date:'—';
+  document.getElementById('dExp').textContent=r.expires;
+  document.getElementById('dSigs').innerHTML=r.sigs.map(s=>`
+    <div class="sy-row">
+      <div class="sy-av">${s.i}</div>
+      <div style="flex:1"><div class="sy-nm">${s.n}</div><div class="sy-rl">${s.s==='signed'?'Signatory':'Recipient'}</div></div>
+      <div class="sy-st ${s.s==='signed'?'s':'u'}">${s.s==='signed'?'Signed':'Pending — '+s.s}</div>
+    </div>`).join('');
+  document.getElementById('ra1').textContent=`Draft addendum for ${r.brand}`;
+  document.getElementById('ra2').textContent=`Send partnership check-in to ${r.sentTo}`;
+  document.getElementById('ra2s').textContent=`Follow-up required with ${r.sentTo}`;
+  document.getElementById('ra3').textContent=`Create ${r.brand} relationship summary`;
+  document.getElementById('ra4s').textContent=`NDA expires ${r.expires} · reminder set 1 month before`;
+  document.getElementById('detOv').classList.add('open');
+}
+function closeDetail(){document.getElementById('detOv').classList.remove('open');}
+
+renderNDA('all');renderGen();renderWizardTmpls();
+</script>
+</body>
+</html>
