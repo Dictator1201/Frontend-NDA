@@ -1,0 +1,33 @@
+{
+  "name": "arth",
+  "private": true,
+  "packageManager": "pnpm@9.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @arth/db migrate",
+    "db:seed": "tsx scripts/seed.ts",
+    "gen:nda-s3": "tsx scripts/gen-nda-s3-terraform.ts",
+    "seed:nda-templates": "tsx scripts/seed-nda-templates.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pg": "^8.11.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.12.0",
+    "turbo": "^2.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "corepack": "^0.34.7"
+  }
+}

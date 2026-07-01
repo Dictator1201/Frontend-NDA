@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/* ── Stride Ventures × Arth — Design System ─────────────────────────
+   Inter (UI) + JetBrains Mono (tabular data).
+   Color tokens match the reference brand palette exactly.
+   ─────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Stride brand blues */
+  --color-indigo-50:  #EDEDF7;
+  --color-indigo-100: #D5D6EF;
+  --color-indigo-200: #ADAFD8;
+  --color-indigo-300: #8488C4;
+  --color-indigo-400: #5C62B0;
+  --color-indigo-500: #3B45A0;
+  --color-indigo-600: #292F80;
+  --color-indigo-700: #1F2468;
+  --color-indigo-800: #14234B;
+  --color-indigo-900: #0D1733;
+  --color-indigo-950: #070D1F;
+
+  /* Antique gold — accent rules, active states */
+  --color-gold-50:  #FBF7EC;
+  --color-gold-100: #F5ECCB;
+  --color-gold-200: #EBD78F;
+  --color-gold-300: #DBBE5A;
+  --color-gold-400: #C8A53A;
+  --color-gold-500: #B0892A;
+  --color-gold-600: #8E6E24;
+
+  /* Ink — carbon black scale for sidebar */
+  --color-ink-800: #13161D;
+  --color-ink-900: #0B0E16;
+  --color-ink-950: #06080E;
+
+  /* Canvas — warm neutral surface */
+  --color-canvas-50:  #FBFAF7;
+  --color-canvas-100: #F5F3EE;
+  --color-canvas-200: #E9E6DD;
+  --color-canvas-300: #D4CFC0;
+  --color-canvas-400: #A29D8E;
+  --color-canvas-500: #766F5D;
+  --color-canvas-600: #4F4A3D;
+  --color-canvas-700: #322F26;
+  --color-canvas-800: #1F1D17;
+  --color-canvas-900: #0F0E0B;
+
+  /* Paper — broadsheet warm white */
+  --color-paper-50:  #FBFAF6;
+  --color-paper-100: #F6F4ED;
+
+  /* Surface — app content area background */
+  --color-surface: #F6F8FE;
+
+  /* Forest — success green */
+  --color-forest-50:  #EEF8F3;
+  --color-forest-100: #D0EDE0;
+  --color-forest-400: #4FB37E;
+  --color-forest-500: #248C5A;
+  --color-forest-600: #157F52;
+
+  /* Oxblood — danger red */
+  --color-oxblood-50:  #FEF2F1;
+  --color-oxblood-100: #FDDBD9;
+  --color-oxblood-200: #F9B0AB;
+  --color-oxblood-400: #CE6A60;
+  --color-oxblood-500: #C0392B;
+  --color-oxblood-600: #B3261E;
+
+  /* Font stacks */
+  --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Animations */
+  --animate-fade-up:    fade-up 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  --animate-fade-up-sm: fade-up-sm 0.35s ease-out both;
+  --animate-fade-in:    fade-in 0.2s ease-out;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-up-sm {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+@layer base {
+  html, body, #__next {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1, "cv05" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: rgba(148,163,184,0.25); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.45); }
+}
+
+/* ── Component layer ──────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Aurora canvas — the app shell background ──────────────────── */
+  .app-aurora {
+    position: relative;
+    isolation: isolate;
+    background: #F6F8FE;
+  }
+
+  /* ── Frosted dark rail — the sidebar ────────────────────────────── */
+  .glass-rail {
+    background:
+      radial-gradient(85% 38% at 50% -6%, rgba(200,165,58,0.10), transparent 55%),
+      linear-gradient(185deg, #0d1733 0%, #14234B 58%, #16284f 100%);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border-right: 1px solid rgba(200,165,58,0.12);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.04), 6px 0 36px rgba(11,16,38,0.34);
+  }
+
+  /* ── Frosted chrome — headers & tab bars ────────────────────────── */
+  .glass-chrome {
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border-bottom: 1px solid rgba(255,255,255,0.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.92), 0 1px 22px rgba(20,35,75,0.05);
+  }
+
+  /* ── Flat white card ─────────────────────────────────────────────── */
+  .glass-card {
+    background: #FFFFFF;
+    border: 1px solid #ECEAE3;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+  }
+
+  .halo-card {
+    background: #FFFFFF;
+    border-radius: 0.75rem;
+    border: 1px solid #ECEAE3;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .halo-card:hover {
+    box-shadow: 0 4px 14px rgba(15,23,42,0.07);
+    border-color: #E2E4EC;
+  }
+
+  /* ── Financial mono ─────────────────────────────────────────────── */
+  .fin-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-feature-settings: "tnum" 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Shimmer skeleton ────────────────────────────────────────────── */
+  .shimmer {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Press feedback ──────────────────────────────────────────────── */
+  .pop {
+    transition: transform .16s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pop:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.22), 0 8px 26px rgba(99,102,241,0.20);
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────────── */
+@layer utilities {
+
+  /* ── Paper grain texture ─────────────────────────────────────────── */
+  .bg-grain {
+    background-image:
+      url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 220px 220px;
+    background-repeat: repeat;
+  }
+
+  .scrollbar-none  { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-hide  { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .font-display { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .font-editorial {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "lnum" 1, "kern" 1, "cv05" 1;
+    letter-spacing: -0.02em;
+  }
+
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .rule-hairline     { border-color: rgba(15,23,42,0.08); }
+  .rule-hairline-ink { border-color: rgba(255,255,255,0.07); }
+
+  /* Staggered fade-up helpers */
+  .fade-up-1 { animation: fade-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.05s both; }
+  .fade-up-2 { animation: fade-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.10s both; }
+  .fade-up-3 { animation: fade-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
+  .fade-up-4 { animation: fade-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.22s both; }
+}
+
+/* ── Stride Company Header — animated navy cockpit ──────────────────
+   Matches the GFB reference: deep navy base, three drifting brand glows
+   (navy / gold / plum), concentric-arc SVG, and a gold hairline bottom.
+   ─────────────────────────────────────────────────────────────────── */
+.stride-header {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #1a1d44 0%, rgba(20,22,54,0) 100%), #141636;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 6px 18px rgba(15,17,40,0.18);
+}
+
+/* Ambient glow layer — clipped, behind content */
+.stride-header__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Base glow blob */
+.stride-header__bg .g {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+  will-change: transform, opacity;
+}
+
+/* Navy — left anchor */
+.stride-header__bg .g1 {
+  width: 360px; height: 360px;
+  top: -190px; left: 6%;
+  background: radial-gradient(circle, rgba(41,47,128,0.30) 0%, rgba(41,47,128,0) 70%);
+  animation: strideGlow1 26s ease-in-out infinite;
+}
+
+/* Gold — warm centre */
+.stride-header__bg .g2 {
+  width: 320px; height: 320px;
+  top: -170px; right: 24%;
+  background: radial-gradient(circle, rgba(200,165,58,0.32) 0%, rgba(200,165,58,0) 70%);
+  animation: strideGlow2 32s ease-in-out infinite;
+}
+
+/* Plum — far right */
+.stride-header__bg .g3 {
+  width: 340px; height: 340px;
+  top: -150px; right: -50px;
+  background: radial-gradient(circle, rgba(123,29,92,0.22) 0%, rgba(123,29,92,0) 70%);
+  animation: strideGlow3 38s ease-in-out infinite;
+}
+
+@keyframes strideGlow1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1);         opacity: 0.45; }
+  50%      { transform: translate3d(44px, 14px, 0) scale(1.14); opacity: 0.64; }
+}
+@keyframes strideGlow2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04);       opacity: 0.50; }
+  50%      { transform: translate3d(-38px, 18px, 0) scale(0.94); opacity: 0.30; }
+}
+@keyframes strideGlow3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.06);       opacity: 0.42; }
+  50%      { transform: translate3d(26px, -12px, 0) scale(0.92); opacity: 0.58; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stride-header__bg .g { animation: none !important; }
+  .stride-header__bg .g1 { opacity: 0.55; }
+  .stride-header__bg .g2 { opacity: 0.40; }
+  .stride-header__bg .g3 { opacity: 0.50; }
+}
